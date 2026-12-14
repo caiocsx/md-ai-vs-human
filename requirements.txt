@@ -22,3 +22,7 @@ kagglehub
 # Jupyter
 jupyter
 ipykernel
+# API
+fastapi
+uvicorn[standard]
+python-multipart
