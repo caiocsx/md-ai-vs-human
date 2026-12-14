@@ -46,9 +46,16 @@ As dependências do notebook devem estar instaladas no ambiente selecionado, con
 ## Sobre os dados e o experimento
 
 - A base rotulada é carregada de `train.csv`; o notebook a divide em treinamento, validação e teste interno.
-- O conjunto oficial de teste não possui rótulos e é mantido separado para inferências.
+- O conjunto oficial de teste não possui rótulos e é usado apenas para inferência na seção 5.2.
 - Os rótulos usados são `0` para imagens humanas e `1` para imagens geradas por IA.
 - As imagens são convertidas para RGB, redimensionadas para `384 × 384` e normalizadas antes de serem fornecidas à CNN.
+
+## Saídas geradas
+
+- `checkpoints/`: um arquivo `.pth` por modelo e seed, com os pesos, a configuração, as classes e a normalização das imagens. A pasta é ignorada pelo Git.
+- `results/search_results.csv`: tabela consolidada dos trials da busca de hiperparâmetros, incluindo o tempo de cada trial (`duration_s`).
+- `results/final_results.csv`: tabela consolidada das nove repetições do treinamento final, incluindo o tempo de cada repetição (`duration_s`).
+- `results/test_predictions.csv`: probabilidades e rótulos previstos para o conjunto de teste oficial com o modelo selecionado (MobileNetV3-Small, melhor repetição), gerado na seção 5.2.
 
 ## Dependências
 
